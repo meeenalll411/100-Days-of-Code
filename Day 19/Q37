@@ -1,0 +1,37 @@
+#include <stdio.h>
+int main()
+{
+    int a, b, x, y, temp, gcd;
+    long long lcm;
+
+    scanf("%d%d", &a, &b);
+
+    x = a;
+    y = b;
+
+    while (y != 0)
+    {
+        temp = y;
+        y = x % y;
+        x = temp;
+    }
+
+    gcd = x;
+
+    if (gcd < 0)
+        gcd = -gcd;
+
+    if (a == 0 || b == 0)
+        lcm = 0;
+    else
+    {
+        lcm = ((long long)a / gcd) * b;
+
+        if (lcm < 0)
+            lcm = -lcm;
+    }
+
+    printf("%lld", lcm);
+
+    return 0;
+}
