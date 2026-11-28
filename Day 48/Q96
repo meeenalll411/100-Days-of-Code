@@ -1,0 +1,31 @@
+#include <stdio.h>
+int main()
+{
+    char s[1000], temp;
+    int i, j, start = 0;
+
+    fgets(s, sizeof(s), stdin);
+
+    for(i = 0; ; i++)
+    {
+        if(s[i] == ' ' || s[i] == '\n' || s[i] == '\0')
+        {
+            int end = i - 1;
+
+            for(j = start; j < end; j++, end--)
+            {
+                temp = s[j];
+                s[j] = s[end];
+                s[end] = temp;
+            }
+
+            start = i + 1;
+        }
+
+        if(s[i] == '\0' || s[i] == '\n')
+            break;
+    }
+
+    printf("%s", s);
+    return 0;
+}
