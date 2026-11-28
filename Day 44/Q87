@@ -1,0 +1,27 @@
+#include <stdio.h>
+int main()
+{
+    char s[1000], ch;
+    int i, spaces = 0, digits = 0, special = 0;
+
+    fgets(s, sizeof(s), stdin);
+
+    for(i = 0; s[i] != '\0' && s[i] != '\n'; i++)
+    {
+        ch = s[i];
+
+        if(ch == ' ')
+            spaces++;
+        else if(ch >= '0' && ch <= '9')
+            digits++;
+        else if(!((ch >= 'a' && ch <= 'z') ||
+                  (ch >= 'A' && ch <= 'Z')))
+            special++;
+    }
+
+    printf("Spaces = %d\n", spaces);
+    printf("Digits = %d\n", digits);
+    printf("Special Characters = %d", special);
+
+    return 0;
+}
