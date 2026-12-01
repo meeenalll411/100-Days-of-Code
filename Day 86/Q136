@@ -1,0 +1,30 @@
+
+#include <stdio.h>
+
+enum Operation { ADD = 1, SUBTRACT, MULTIPLY };
+
+int main() {
+    enum Operation op;
+    int choice, a, b;
+
+    scanf("%d", &choice);
+    scanf("%d %d", &a, &b);
+
+    op = choice;
+
+    switch (op) {
+        case ADD:
+            printf("Result = %d", a + b);
+            break;
+        case SUBTRACT:
+            printf("Result = %d", a - b);
+            break;
+        case MULTIPLY:
+            printf("Result = %d", a * b);
+            break;
+        default:
+            printf("Invalid choice");
+    }
+
+    return 0;
+}
